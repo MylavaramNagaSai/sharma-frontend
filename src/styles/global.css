@@ -1,0 +1,1745 @@
+/* --- GLOBAL VARIABLES & ELITE TYPOGRAPHY --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --color-bg: #fdfdfd; 
+  --color-text-main: #111111; 
+  --color-text-muted: #666666; 
+  --font-maang: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html, body, * { box-sizing: border-box; }
+html, body, #root { 
+  width: 100%; 
+  max-width: 100% !important; 
+  margin: 0; 
+  padding: 0; 
+  overflow-x: hidden; 
+  scroll-behavior: smooth; /* <-- ADD THIS LINE */
+}
+body { font-family: var(--font-maang); background-color: var(--color-bg); color: var(--color-text-main); -webkit-font-smoothing: antialiased; }
+
+/* --- THE NEW INFINITE SHIFTING AURA BACKGROUND --- */
+.mesh-background {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #dceaff, #f1e0ff, #ffece0, #e0fcf3);
+  background-size: 300% 300%;
+  animation: infiniteAura 12s ease-in-out infinite;
+}
+
+@keyframes infiniteAura { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* --- APPLE UNIFIED GLASS NAVBAR --- */
+.apple-glass-nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex; justify-content: space-between; align-items: center; padding: 12px 5%; transition: var(--transition-smooth);
+}
+
+.nav-logo { line-height: 1.1; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px; }
+.animated-dark-gradient { background: linear-gradient(270deg, #000000, #434343, #1c1c1c, #2b5876, #4e4376, #000000); background-size: 800% 800%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: darkTextFlow 8s ease infinite; }
+@keyframes darkTextFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.logo-secondary { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.5px; }
+.nav-actions { display: flex; align-items: center; gap: 20px; }
+.action-link { display: flex; align-items: center; gap: 8px; color: #333333; text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: var(--transition-smooth); }
+.action-link:hover, .action-link:hover .nav-icon { color: #000000; }
+.nav-icon { font-size: 1rem; color: #333333; transition: var(--transition-smooth); }
+.text-divider { color: rgba(0,0,0,0.15); font-size: 1.2rem; font-weight: 300; padding-bottom: 2px; }
+.social-group { display: flex; align-items: center; gap: 12px; }
+.social-link { font-size: 1.1rem; color: #333333; display: flex; align-items: center; transition: var(--transition-smooth); }
+.social-link:hover { color: #000000; transform: scale(1.15); }
+
+
+/* =========================================================================
+   GLOBAL CONSISTENT LAYOUT
+========================================================================= */
+.layout-container { width: 100%; max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+.split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+/* The centered layout ensures all titles/paragraphs in this wrapper align properly */
+.centered-header { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.centered-header > div { justify-content: center !important; }
+
+/* =========================================================================
+   HERO SECTION
+========================================================================= */
+.hero-section { min-height: 100vh; display: flex; align-items: center; padding: 100px 5% 40px 5%; }
+.hero-text-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-text-content > div { justify-content: center !important; }
+
+.location-pill { display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.8); border: 1px solid rgba(0,0,0,0.08); color: #333; font-size: 0.65rem; padding: 8px 20px; border-radius: 30px; margin-bottom: 20px; letter-spacing: 1.2px; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,0.02); text-decoration: none; transition: var(--transition-smooth); cursor: default; }
+.interactive-pill { cursor: pointer; }
+
+/* For massive hero title */
+.hero-title { font-weight: 800; font-size: 3.5rem; line-height: 1.1; margin-bottom: 18px; letter-spacing: -1.5px; color: #000000; text-align: center; width: 100%; }
+
+/* The Clean, Center-Aligned Section Title */
+.section-title { font-weight: 800; font-size: 3rem; line-height: 1.1; margin-bottom: 25px; letter-spacing: -1.5px; color: #000000; text-align: center; width: 100%; display: block; padding: 0; }
+
+.hero-highlight { background: linear-gradient(135deg, #111111 0%, #777777 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-subtitle { color: #444444; font-size: 0.95rem; margin-bottom: 35px; line-height: 1.6; font-weight: 500; max-width: 550px; text-align: center; margin-inline: auto; }
+
+.feature-tags { display: flex; gap: 10px; margin-bottom: 40px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.tag { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.05); color: #333; padding: 8px 16px; border-radius: 30px; font-size: 0.75rem; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+
+.hero-actions { display: flex; align-items: center; gap: 15px; margin-bottom: 50px; justify-content: center; width: 100%; }
+
+/* =========================================================================
+   ABOUT SECTION
+========================================================================= */
+.about-section { padding: 100px 5%; }
+.about-content { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.about-content > div { justify-content: flex-start !important; }
+
+.about-title { font-weight: 800; font-size: 2.8rem; line-height: 1.1; margin-bottom: 18px; letter-spacing: -1.5px; color: #000000; text-align: left; width: 100%; }
+.about-subtitle { color: #444444; font-size: 0.95rem; margin-bottom: 20px; line-height: 1.6; font-weight: 500; text-align: left; width: 100%; }
+.about-actions { display: flex; gap: 15px; margin-top: 30px; justify-content: flex-start; align-items: center; width: 100%; }
+
+
+/* =========================================================================
+   GLOBAL BUTTON POP-UP & TRUE OUTLINE EFFECTS
+========================================================================= */
+.btn-maang-primary, .btn-maang-secondary, .interactive-pill, .glowing-card {
+  position: relative; z-index: 1; transition: var(--transition-smooth); 
+}
+
+.btn-maang-primary, .btn-maang-secondary { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 40px; font-family: var(--font-maang); font-weight: 600; cursor: pointer; }
+.btn-maang-primary { background: #000000; color: #ffffff; border: none; padding: 14px 32px; font-size: 0.85rem; box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+.btn-maang-secondary { background: #ffffff; color: #000000; border: 1px solid rgba(0,0,0,0.1); padding: 14px 32px; font-size: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+
+/* The True Gradient Outline Magic */
+.btn-maang-primary::before, .btn-maang-secondary::before, .interactive-pill::before, .glowing-card::before {
+  content: ""; position: absolute; pointer-events: none; transition: opacity 0.3s ease;
+  background: linear-gradient(90deg, #a1c4fd, #fbc2eb, #e0c3fc, #a1c4fd); background-size: 300% 300%; animation: infiniteAura 4s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* Specific Radii */
+.btn-maang-primary::before, .btn-maang-secondary::before, .interactive-pill::before { inset: -2px; border-radius: 42px; padding: 2px; opacity: 0; }
+.glowing-card::before { inset: -2px; border-radius: 26px; padding: 2px; opacity: 0; }
+
+.btn-maang-primary:hover, .btn-maang-secondary:hover, .interactive-pill:hover { transform: translateY(-4px) scale(1.05); }
+.glowing-card:hover { transform: translateY(-15px) scale(1.05); box-shadow: 0 40px 80px rgba(0,0,0,0.1); z-index: 20; background: rgba(255, 255, 255, 0.95); }
+
+.btn-maang-primary:hover::before, .btn-maang-secondary:hover::before, .interactive-pill:hover::before, .glowing-card:hover::before { opacity: 1; }
+.btn-maang-secondary:hover, .interactive-pill:hover { border-color: transparent; background: #ffffff; }
+
+.shimmer-effect { position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); animation: sweep 4s infinite; }
+@keyframes sweep { 0% { left: -100%; } 50%, 100% { left: 200%; } }
+
+
+/* =========================================================================
+   SHARED ULTRA GLASS BOX
+========================================================================= */
+.ultra-glass-box {
+  background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+  border-top: 1px solid rgba(255, 255, 255, 1); border-radius: 24px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0,0,0,0.02);  
+  transition: var(--transition-smooth); width: 100%;
+}
+
+.stat-box { display: flex; align-items: center; justify-content: space-around; padding: 30px; }
+.stat h3, .stat span { color: #000000; font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 5px; display: block; }
+.stat p { font-size: 0.7rem; color: #444444; letter-spacing: 1px; font-weight: 700; text-transform: uppercase; margin: 0; }
+.stat-divider { width: 1px; height: 50px; background: rgba(0,0,0,0.1); }
+
+.feature-box-override { display: flex; flex-direction: column; align-items: flex-start; padding: 45px; gap: 0; }
+.feature-box-title { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 30px; color: #000000; }
+.feature-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px; width: 100%; }
+.feature-list li { display: flex; align-items: flex-start; gap: 20px; text-align: left; padding: 15px; border-radius: 16px; background: transparent; transition: var(--transition-smooth); cursor: default; }
+.feature-list li:hover { background: rgba(255, 255, 255, 0.95); transform: translateX(10px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.06); }
+.feature-icon { background: #111111; color: #ffffff; min-width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; border-radius: 12px; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: var(--transition-smooth); }
+.feature-list li:hover .feature-icon { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); color: #000000; transform: scale(1.15) rotate(5deg); box-shadow: 0 8px 20px rgba(161, 196, 253, 0.5); }
+.feature-list p { color: #333333; font-size: 0.95rem; line-height: 1.6; margin: 0; padding-top: 2px; font-weight: 500; transition: color 0.3s ease; }
+.feature-list li:hover p { color: #000000; } 
+
+
+/* =========================================================================
+   POWER OF SOFT SKILLS SECTION
+========================================================================= */
+.power-section { padding: 100px 5%; display: flex; flex-direction: column; align-items: center; }
+
+.power-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; width: 100%; }
+.power-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 25px 20px; gap: 10px; cursor: pointer; position: relative; z-index: 1; }
+.power-percent { font-size: 2.8rem; font-weight: 800; color: #000000; letter-spacing: -1px; line-height: 1; }
+.power-percent span { font-size: inherit; }
+.power-card-title { font-size: 0.95rem; font-weight: 800; color: #111111; margin: 0; letter-spacing: -0.5px; line-height: 1.2; }
+.power-card-text { font-size: 0.75rem; color: #555555; line-height: 1.5; margin: 0; font-weight: 500; }
+
+/* =========================================================================
+   COURSE OVERVIEW SECTION
+========================================================================= */
+.overview-section { padding: 100px 5%; display: flex; flex-direction: column; align-items: center; }
+
+.overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; margin-bottom: 50px; margin-top: 50px; }
+
+.overview-card { display: flex; flex-direction: row; align-items: flex-start; text-align: left; padding: 40px 35px; gap: 25px; cursor: pointer; position: relative; z-index: 1; }
+.overview-icon { min-width: 60px; height: 60px; font-size: 1.5rem; }
+
+.overview-tags-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; width: 100%; }
+.overview-tags-container > div { width: auto !important; justify-content: center !important; }
+
+.overview-feature-tag { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.98); border: 1px solid rgba(0, 0, 0, 0.08); color: #111111; padding: 12px 24px; border-radius: 30px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.01); transition: var(--transition-smooth); cursor: default; }
+.overview-feature-tag:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.01); background: #ffffff; }
+.tag-icon { color: #d97706; font-size: 1rem; }
+
+
+/* =========================================================================
+   OBJECTIVES SECTION (2x2 GRID)
+========================================================================= */
+.objectives-section { padding: 100px 5%; display: flex; flex-direction: column; align-items: center; }
+
+.objectives-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; margin-top: 50px;
+}
+
+.objective-card {
+  display: flex; flex-direction: row; align-items: center; text-align: left;
+  padding: 30px 35px; gap: 20px; cursor: pointer; position: relative; z-index: 1;
+}
+
+.objective-number {
+  min-width: 50px; height: 50px; font-size: 1.2rem; font-weight: 800; border-radius: 50%;
+}
+
+.objective-text {
+  font-size: 1rem; font-weight: 600; color: #333333; margin: 0; line-height: 1.5; transition: var(--transition-smooth);
+}
+
+.objective-card:hover .objective-text {
+  color: #000000;
+}
+
+/* =========================================================================
+   ASSESSMENT PATTERN SECTION
+========================================================================= */
+.assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  width: 100%;
+  margin-top: 50px;
+}
+
+.assessment-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 25px;
+  gap: 15px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.assessment-card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 1024px) {
+  .assessment-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .assessment-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================================
+   DYNAMIC SECTION: TRAINING MODULES
+========================================================================= */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+.module-card {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  padding: 30px; cursor: pointer; position: relative; z-index: 1;
+}
+
+.module-card-header {
+  display: flex; align-items: center; gap: 15px; width: 100%;
+}
+
+.module-badge {
+  background: #2a364b; 
+  color: #ffffff;
+  min-width: 45px; height: 45px;
+  display: flex; justify-content: center; align-items: center;
+  border-radius: 12px; font-weight: 800; font-size: 1.1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.duration-pill {
+  background: rgba(217, 119, 6, 0.1); 
+  color: #d97706; 
+  border: 1px solid rgba(217, 119, 6, 0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.module-footer {
+  display: flex; justify-content: space-between; align-items: center; 
+  width: 100%; margin-top: 20px; padding-top: 15px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.course-cost { font-weight: 800; color: #111; font-size: 0.9rem; }
+.seat-indicator { font-weight: 600; font-size: 0.75rem; color: #059669; background: rgba(5, 150, 105, 0.1); padding: 4px 10px; border-radius: 12px; }
+.seat-indicator.low-seats { color: #dc2626; background: rgba(220, 38, 38, 0.1); }
+
+
+/* --- ADMIN DASHBOARD STYLES --- */
+.admin-input {
+  padding: 12px 15px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.8); font-family: inherit; font-size: 0.9rem; width: 100%;
+}
+.admin-input:focus { outline: none; border-color: #000; }
+
+.glass-toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  background: rgba(17, 17, 17, 0.85); 
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.1);
+  z-index: 9999;
+  animation: slideUpToast 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpToast {
+  from { opacity: 0; transform: translate(-50%, 30px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+
+/* =========================================================================
+   DESIGN-LOCKED: CERTIFICATION & VERIFICATION SECTION
+========================================================================= */
+.certification-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cert-content {
+  flex: 1.2;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.cert-verification {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.02);
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.verify-box {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.05);
+  width: 100%;
+  max-width: 520px; 
+  text-align: center; 
+}
+
+.verify-input-group {
+  display: flex;
+  align-items: center;
+  background: #f4f4f5;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 50px;
+  padding: 6px; 
+  transition: var(--transition-smooth);
+  margin-top: 10px;
+}
+.verify-input-group:focus-within {
+  border-color: #111;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+}
+
+.verify-icon {
+  margin: 0 10px 0 15px; 
+  color: #888;
+  font-size: 1.1rem;
+}
+
+.verify-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 10px 12px 0; 
+  font-family: var(--font-maang);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #111;
+  outline: none;
+  min-width: 0; 
+  text-overflow: ellipsis; 
+}
+
+.verify-btn {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap; 
+}
+.verify-btn:hover {
+  background: #333;
+  transform: scale(1.02);
+}
+
+/* --- PREMIUM ULTRA-GLASS RESULT POPUP --- */
+.verify-result {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: left;
+  animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.02);
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.verify-result.success {
+  border: 1px solid rgba(5, 150, 105, 0.2);
+  border-top: 4px solid #059669; 
+}
+
+.verify-result.error {
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-top: 4px solid #dc2626;
+}
+
+.verify-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 15px;
+}
+.verify-header.success { color: #059669; }
+.verify-header.error { color: #dc2626; }
+
+.verify-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.verify-data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.verify-data-label {
+  color: #666;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.verify-data-value {
+  color: #111;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .certification-banner { flex-direction: column; }
+  .cert-verification { border-left: none; border-top: 1px solid rgba(0, 0, 0, 0.05); padding: 40px 25px; }
+  .cert-content { padding: 40px 25px; }
+}
+
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: ABOUT TRAINERS SECTION
+========================================================================= */
+.trainers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  width: 100%;
+}
+
+.trainer-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0; /* Override ultra-glass padding for edge-to-edge header */
+  overflow: hidden; 
+}
+
+.trainer-header {
+  background: #2a364b; /* Deep slate blue to signify authority */
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #ffffff;
+}
+
+.trainer-avatar {
+  min-width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #d97706; /* Amber ring */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #d97706;
+  background: transparent;
+}
+
+.trainer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* CRITICAL: This ensures the image zooms to fill the circle without stretching */
+}
+
+.trainer-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+
+.trainer-name {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.trainer-role {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+.trainer-body {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  flex: 1; /* Stretch to fill space to align buttons if heights vary */
+  background: rgba(255, 255, 255, 0.6); 
+}
+
+.trainer-bio {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #444;
+  text-align: left;
+}
+
+.trainer-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto; 
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.stat-pill.amber {
+  background: rgba(217, 119, 6, 0.1);
+  color: #d97706;
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.stat-pill.blue {
+  background: rgba(42, 54, 75, 0.1);
+  color: #2a364b;
+  border: 1px solid rgba(42, 54, 75, 0.2);
+}
+
+.stat-icon {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .trainers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================================
+   NEW DYNAMIC DESIGN-LOCKED: OUR PROGRAMS SECTION
+========================================================================= */
+.programs-grid {
+  display: grid;
+  /* FIX: Reduced minmax from 320px to 260px so cards don't stretch too wide */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px; /* Slightly tightened the gap between cards */
+  width: 100%;
+}
+
+.program-card {
+  /* FIX: Reduced padding from 40px 35px to 30px 25px for a more compact card */
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.program-icon-box {
+  background: rgba(42, 54, 75, 0.05); 
+  color: #2a364b; 
+  /* FIX: Shrunk the icon box slightly */
+  min-width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem; /* Smaller icon */
+  margin-bottom: 20px; /* Reduced margin */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  transition: var(--transition-smooth);
+}
+
+.program-title {
+  /* FIX: Shrunk the title font size */
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 15px 0;
+  line-height: 1.3;
+}
+
+.program-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Tighter gap between bullet points */
+}
+
+.program-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  /* FIX: Scaled down the list text so it reads more like a clean list */
+  font-size: 0.85rem;
+  color: #555555;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Custom Amber Bullet Point */
+.program-list li::before {
+  content: "•";
+  color: #d97706; /* Amber */
+  font-weight: bold;
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+/* Hover Physics */
+.program-card:hover .program-icon-box {
+  background: #2a364b;
+  color: #ffffff;
+  transform: scale(1.1) rotate(5deg);
+  transition: all 0.3s ease;
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: OUR TRAINING APPROACH SECTION
+========================================================================= */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  width: 100%;
+}
+
+.approach-card {
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.approach-number {
+  background: linear-gradient(135deg, #f59e0b, #d97706); /* Rich Amber Gradient */
+  color: #ffffff;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3); /* Glowing amber shadow */
+  transition: var(--transition-smooth);
+}
+
+/* Enhances the hover effect to lift the glowing circle */
+.approach-card:hover .approach-number {
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 15px 25px rgba(217, 119, 6, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .approach-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .approach-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: WHY CHOOSE US SECTION
+========================================================================= */
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  width: 100%;
+}
+
+.why-choose-card {
+  padding: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.why-choose-icon {
+  min-width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(217, 119, 6, 0.1); /* Soft Amber Background */
+  color: #d97706; /* Solid Amber Icon */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  transition: var(--transition-smooth);
+}
+
+.why-choose-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.why-choose-content h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 10px 0;
+  line-height: 1.3;
+}
+
+.why-choose-content p {
+  font-size: 0.85rem;
+  color: #555555;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Elite Hover Physics */
+.why-choose-card:hover .why-choose-icon {
+  background: #d97706; /* Fills with solid amber */
+  color: #ffffff; /* Icon turns white */
+  transform: scale(1.1) rotate(-8deg); /* Subtle playful pop */
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .why-choose-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .why-choose-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: CAREER BENEFITS SECTION
+========================================================================= */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  width: 100%;
+}
+
+.benefit-card {
+  padding: 30px 35px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.benefit-icon {
+  min-width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #2a364b; /* Deep slate blue to match your screenshot */
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(42, 54, 75, 0.2);
+  transition: var(--transition-smooth);
+}
+
+.benefit-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+  line-height: 1.5;
+  transition: var(--transition-smooth);
+}
+
+/* Elite Hover Physics */
+.benefit-card:hover .benefit-icon {
+  background: #d97706; /* Snaps to our vibrant amber */
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
+}
+
+.benefit-card:hover .benefit-text {
+  color: #000000;
+}
+
+/* Responsiveness */
+@media (max-width: 900px) {
+  .benefits-grid { 
+    grid-template-columns: 1fr; 
+  }
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: STUDENT TESTIMONIALS SECTION (SMOOTH MARQUEE)
+========================================================================= */
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 20px 0; /* Gives space for the glowing-card hover shadow */
+  
+  /* Creates a smooth fade-out effect on the left and right edges of the screen */
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 30px;
+  width: max-content;
+  /* Scrolls infinitely for 40 seconds. We shift exactly 33.33% to loop the duplicated items perfectly */
+  animation: marqueeScroll 40s linear infinite; 
+}
+
+/* PAUSES the scroll instantly when the user hovers their mouse to read a card! */
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused; 
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.3333%); } 
+}
+
+.testimonial-card {
+  min-width: 380px; /* Fixed width locks them in a horizontal line */
+  max-width: 380px;
+  padding: 25px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: default;
+  min-height: 200px;
+  white-space: normal; /* Ensures text wraps inside the card normally */
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 12px; 
+  margin-bottom: 15px;
+}
+
+.quote-icon {
+  color: #d97706;
+  font-size: 1.2rem; 
+  opacity: 0.4;
+}
+
+.star-rating {
+  color: #d97706; 
+  font-size: 0.9rem; 
+  display: flex;
+  gap: 3px;
+}
+
+.testimonial-content {
+  font-size: 0.9rem; 
+  color: #444444;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 500;
+  margin: 0 0 20px 0;
+  flex-grow: 1; 
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 15px;
+}
+
+.testimonial-author img {
+  width: 38px; 
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-info h4 {
+  font-size: 0.85rem; 
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 2px 0;
+}
+
+.author-info span {
+  font-size: 0.75rem; 
+  font-weight: 600;
+  color: #666666;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .testimonial-card { 
+    min-width: 300px; 
+    max-width: 300px; 
+  }
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: FAQ SECTION
+========================================================================= */
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 900px; /* Keeps line length comfortable for reading */
+  margin: 0 auto;
+}
+
+.faq-item {
+  padding: 0; /* Override ultra-glass padding so header touches edges */
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: var(--transition-smooth);
+}
+
+.faq-item:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  transform: translateY(-2px);
+}
+
+/* Beautiful Amber glowing border when the FAQ is open */
+.faq-item.open {
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  box-shadow: 0 15px 40px rgba(217, 119, 6, 0.08);
+}
+
+.faq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 35px;
+  background: rgba(255,255,255,0.4);
+}
+
+.faq-question {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111111;
+  margin: 0;
+  padding-right: 20px;
+  line-height: 1.4;
+}
+
+.faq-icon-wrapper {
+  min-width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #d97706; /* Solid Amber */
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Smooth rotation */
+}
+
+.faq-icon {
+  font-size: 0.9rem;
+}
+
+/* Rotates the Chevron Arrow pointing UP when open */
+.faq-item.open .faq-icon-wrapper {
+  transform: rotate(180deg);
+}
+
+/* CSS Grid Trick for buttery smooth Height Animation */
+.faq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.open .faq-answer-wrapper {
+  grid-template-rows: 1fr; /* Expands to fit content perfectly */
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-answer-inner p {
+  padding: 0 35px 25px 35px; /* Matches header horizontal padding */
+  margin: 0;
+  font-size: 0.95rem;
+  color: #555555;
+  line-height: 1.7;
+  font-weight: 500;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 20px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+  .faq-header { padding: 20px; }
+  .faq-answer-inner p { padding: 0 20px 20px 20px; }
+  .faq-question { font-size: 1rem; }
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: CONTACT US SECTION
+========================================================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px; /* Tighter gap for compact boxes */
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  padding: 25px; /* Reduced padding to make the box smaller and sleeker */
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-icon-box {
+  min-width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: rgba(217, 119, 6, 0.1);
+  color: #d97706; /* Signature Amber */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info h4 {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #666666;
+  margin: 0 0 6px 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.contact-info p {
+  font-size: 0.95rem;
+  color: #333333;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.contact-info p.contact-highlight {
+  color: #d97706;
+  font-weight: 700;
+}
+
+/* Elite Hover Physics */
+.contact-card:hover .contact-icon-box {
+  background: #d97706;
+  color: #ffffff;
+  transform: scale(1.1) rotate(-5deg); /* Playful icon pop */
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr; /* Stacks to 1 column on mobile */
+  }
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: PREMIUM DARK FOOTER
+========================================================================= */
+.elite-footer {
+  background: #161b22; /* Deep slate dark background */
+  color: #a1a1aa; /* Professional muted gray text */
+  padding: 80px 5% 0 5%;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-grid {
+  display: grid;
+  /* 2fr = Gives the logo/paragraph plenty of room.
+    auto = Perfectly hugs the "Quick Links" without squishing.
+    auto = Perfectly hugs "Company & Legal" so it NEVER wraps.
+    1.5fr = Gives the right-side social/contact info proper space.
+  */
+  grid-template-columns: 2.5fr auto auto 1.5fr; 
+  gap: 60px; /* Clean, wide spacing that won't break the layout */
+  padding-bottom: 60px;
+  width: 100%;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 15px; /* This guarantees perfect, equal spacing between every link */
+}
+
+.footer-logo {
+  line-height: 1.1;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+
+.footer-bio {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 350px;
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 25px 0;
+  letter-spacing: 0.5px;
+  white-space: nowrap; /* Absolutely forces the heading to stay on one line */
+}
+
+.footer-col a {
+  color: #a1a1aa;
+  text-decoration: none;
+  font-size: 0.95rem; /* Slightly larger for better readability */
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  display: block; /* FORCES every link onto its own line */
+  margin: 0; /* Clears any old margins since we are using 'gap' now */
+  white-space: nowrap; /* Keeps the text on one neat line */
+}
+
+.footer-col a:hover {
+  color: #d97706; /* Amber hover effect */
+  transform: translateX(5px);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.footer-socials a {
+  color: #ffffff;
+  background: rgba(255,255,255,0.05);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  margin: 0; /* Override previous link margin */
+}
+
+.footer-socials a:hover {
+  background: #d97706;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(217, 119, 6, 0.4);
+}
+
+.footer-reach-us p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  margin: 0 0 10px 0;
+  color: #e4e4e7;
+}
+
+.footer-reach-icon {
+  color: #d97706;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 25px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.85rem;
+  color: #71717a;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: CAREERS POPUP MODAL
+========================================================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 9999; /* Ensures it sits above the navbar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.glass-modal {
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.85); /* Slightly more opaque for readability */
+}
+
+.popup-anim {
+  animation: modalPopUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalPopUp {
+  0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0,0,0,0.05);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  color: #333;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.modal-close-btn:hover {
+  background: #ef4444;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.careers-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.glass-input {
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.9);
+  font-family: var(--font-maang);
+  font-size: 0.95rem;
+  font-weight: 500;
+  width: 100%;
+  outline: none;
+  color: #111111;
+  transition: var(--transition-smooth);
+}
+
+.glass-input:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+}
+
+.phone-input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.custom-select {
+  width: 160px; /* Increased width to comfortably fit the country name and code */
+  min-width: 160px; /* Prevents the box from shrinking too much on smaller screens */
+  padding-right: 10px;
+  cursor: pointer;
+  text-overflow: ellipsis; /* Adds a nice "..." if a country name is ridiculously long */
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* File Upload Specifics */
+.hidden-file-input {
+  display: none;
+}
+
+.file-upload-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  border: 2px dashed rgba(0,0,0,0.2);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.02);
+  cursor: pointer;
+  font-weight: 600;
+  color: #555;
+  font-size: 0.9rem;
+  transition: var(--transition-smooth);
+  text-align: center;
+}
+
+.file-upload-label:hover {
+  border-color: #d97706; /* Amber border on hover */
+  background: rgba(217, 119, 6, 0.05);
+  color: #d97706;
+}
+
+.file-upload-label.has-file {
+  border: 2px solid #059669; /* Green when file is successfully attached */
+  background: rgba(5, 150, 105, 0.05);
+  color: #059669;
+}
+
+.upload-icon {
+  font-size: 1.4rem;
+}
+
+/* Success Message Styling */
+.success-message-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.success-icon-circle {
+  width: 70px;
+  height: 70px;
+  background: rgba(5, 150, 105, 0.1);
+  color: #059669;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  box-shadow: 0 10px 25px rgba(5, 150, 105, 0.2);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+  .glass-modal { padding: 30px 20px; }
+  .phone-input-group { flex-direction: column; }
+  .custom-select { width: 100%; }
+}
+
+/* =========================================================================
+   NEW DESIGN-LOCKED: LEGAL PAGES (PRIVACY & TERMS)
+========================================================================= */
+.legal-content h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 35px 0 15px 0;
+  letter-spacing: -0.5px;
+}
+
+.legal-content p {
+  font-size: 1.05rem;
+  color: #444444;
+  line-height: 1.8;
+  margin: 0 0 20px 0;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .ultra-glass-box { padding: 30px !important; }
+}
+
+/* =========================================================================
+   REFINED DESIGN: PREMIUM FIXED NEWS TICKER
+========================================================================= */
+.ticker-wrapper {
+  width: 100%;
+  background: rgba(242, 217, 135, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.15);
+  
+  /* Use a specific height to guarantee exactly equal space */
+  height: 40px; 
+  display: flex;
+  align-items: center; /* This mathematically centers everything vertically */
+  
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  position: fixed;
+  top: 62.5px; 
+  left: 0;
+  z-index: 998;
+}
+
+.ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: tickerScroll 60s linear infinite;
+  
+  /* --- HARDWARE ACCELERATION HACKS FOR BUTTERY SMOOTHNESS --- */
+  will-change: transform;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.ticker-wrapper:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes tickerScroll {
+  0% { 
+    /* Using translate3d instead of translateX forces the Graphics Card to take over */
+    transform: translate3d(0, 0, 0); 
+  }
+  100% { 
+    transform: translate3d(-50%, 0, 0); 
+  }
+}
+
+.ticker-item {
+  display: inline-flex; /* Changed to inline-flex for perfect internal alignment */
+  align-items: center; /* Centers the dot and the text together */
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  padding-right: 80px;
+  letter-spacing: 0.2px;
+  line-height: 1; /* Strips away any invisible extra height from the font */
+  margin: 0;
+}
+
+.ticker-dot {
+  color: #d97706; 
+  font-size: 1.2rem;
+  margin-right: 8px;
+  line-height: 1;
+  /* Removed vertical-align since flexbox handles it perfectly now */
+}
+
+@media (max-width: 768px) {
+  
+  /* 1. THE HEADER: Stack Logo, Contact, and Socials into neat rows */
+  .apple-glass-nav {
+    flex-direction: column !important;
+    height: auto !important;
+    padding: 20px 5% 15px 5% !important;
+    gap: 15px !important;
+    position: relative !important; /* Un-fixes it so it can grow tall dynamically */
+  }
+
+  .nav-logo {
+    text-align: center !important;
+    margin-bottom: 5px !important;
+  }
+
+  .nav-actions {
+    flex-direction: column !important; /* Stacks Phone and Email vertically */
+    align-items: center !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+
+  .action-link {
+    font-size: 0.95rem !important; /* Slightly larger for easy reading */
+  }
+
+  .text-divider { 
+    display: none !important; /* Hides the '|' since items are now stacked */
+  }
+
+  /* Keep all 6 social icons in a row, centered */
+  .social-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 15px !important;
+    margin-top: 5px !important;
+  }
+
+  /* 2. THE TICKER: Placed directly below the new tall header */
+  .ticker-wrapper {
+    position: relative !important; 
+    top: 0 !important;
+    height: 38px !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* 3. HERO SPACING: Adjust padding since header/ticker are no longer fixed */
+  .hero-section {
+    padding-top: 30px !important; 
+  }
+
+  /* 4. RESTORE GRID STACKING (Prevents buttons and stats from squishing) */
+  .hero-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 15px !important;
+  }
+
+  .btn-maang-primary, .btn-maang-secondary, .location-pill {
+    width: 100% !important;
+    max-width: 320px !important;
+    height: 50px !important;
+    margin: 0 !important; 
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .stat-box {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 30px !important;
+    padding: 30px 20px !important;
+  }
+  .stat-divider { display: none !important; }
+
+  /* 5. GENERAL MOBILE CLEANUP */
+  body, html { overflow-x: hidden !important; }
+  section, .ultra-glass-box { padding: 40px 20px !important; box-sizing: border-box !important; }
+  
+  h1, .hero-title { font-size: 2rem !important; line-height: 1.2 !important; margin-bottom: 15px !important; }
+  h2, .section-title, .about-title { font-size: 1.6rem !important; line-height: 1.3 !important; }
+  p, .hero-subtitle, .about-subtitle { font-size: 0.9rem !important; line-height: 1.5 !important; }
+  
+  .hero-section, .about-content { text-align: center !important; align-items: center !important; }
+  .trainer-card, .program-card, .contact-card, .benefit-card, .why-choose-card { padding: 25px 20px !important; width: 100% !important; box-sizing: border-box !important; }
+  .testimonial-card { min-width: 280px !important; max-width: 280px !important; }
+  .footer-socials { flex-wrap: wrap !important; justify-content: center !important; gap: 12px !important; }
+  
+  /* Force all structural grids into a 1-column layout */
+  .trainers-grid, .footer-grid, .power-grid, .overview-grid, .objectives-grid,
+  .assessment-grid, .modules-grid, .approach-grid, .why-choose-grid, 
+  .benefits-grid, .contact-grid, .split-layout {
+    display: flex !important; 
+    flex-direction: column !important;
+    gap: 20px !important;
+    width: 100% !important;
+  }
+}
+
+/* =========================================================================
+   MOBILE TAP PHYSICS (Translating Desktop Hovers to Mobile Taps)
+========================================================================= */
+
+/* 1. Program Cards: Icon pops and rotates on tap */
+.program-card:active .program-icon-box {
+  background: #2a364b !important;
+  color: #ffffff !important;
+  transform: scale(1.1) rotate(5deg) !important;
+  transition: all 0.2s ease !important;
+}
+
+/* 2. Training Approach: Number circle glows and lifts on tap */
+.approach-card:active .approach-number {
+  transform: scale(1.1) translateY(-5px) !important;
+  box-shadow: 0 15px 25px rgba(217, 119, 6, 0.4) !important;
+  transition: all 0.2s ease !important;
+}
+
+/* 3. Why Choose Us: Icon turns amber and tilts on tap */
+.why-choose-card:active .why-choose-icon {
+  background: #d97706 !important;
+  color: #ffffff !important;
+  transform: scale(1.1) rotate(-8deg) !important;
+  transition: all 0.2s ease !important;
+}
+
+/* 4. Career Benefits: Icon snaps to vibrant amber on tap */
+.benefit-card:active .benefit-icon {
+  background: #d97706 !important;
+  transform: scale(1.1) !important;
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+.benefit-card:active .benefit-text {
+  color: #000000 !important;
+}
+
+/* 5. Glowing Cards & Pills: Instantly trigger the aura on tap */
+.glowing-card:active {
+  transform: translateY(-5px) scale(1.02) !important; /* Slightly smaller lift for mobile */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+.glowing-card:active::before,
+.interactive-pill:active::before {
+  opacity: 1 !important;
+}
+
+/* 6. Fix "Sticky Hover" bug on touch devices */
+/* This ensures that when they lift their finger, the animation immediately resets */
+@media (hover: none) {
+  .program-card:hover .program-icon-box,
+  .approach-card:hover .approach-number,
+  .why-choose-card:hover .why-choose-icon,
+  .benefit-card:hover .benefit-icon {
+    /* Cancels out accidental persistent hovers on mobile */
+    transform: none;
+    box-shadow: none;
+  }
+}

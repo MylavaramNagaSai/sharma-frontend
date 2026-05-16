@@ -1,0 +1,58 @@
+#root { max-width: 1280px; margin: 0 auto; padding: 2rem; text-align: center; font-family: sans-serif; }
+.course-grid { display: flex; gap: 20px; justify-content: center; margin-top: 2rem; }
+.course-card { padding: 20px; border: 1px solid #646cff; border-radius: 8px; background: #1a1a1a; color: white; }
+.subtitle { color: #646cff; font-weight: bold; }
+.main-layout { padding-top: 80px; text-align: center; }
+
+.navbar {
+  position: fixed; top: 0; width: 100%; padding: 20px 5%;
+  background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
+  display: flex; justify-content: space-between; z-index: 1000;
+}
+
+.logo span { color: #d4af37; font-weight: bold; }
+
+.hero { padding: 60px 20px; }
+.hero h1 { font-size: 3rem; margin-bottom: 10px; }
+.hero span { color: #d4af37; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px; padding: 40px 10%;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px; border-radius: 20px;
+  transition: 0.3s ease;
+}
+
+.glass-card:hover { transform: translateY(-10px); border-color: #d4af37; }
+.card-badge { color: #d4af37; font-weight: bold; margin-bottom: 10px; }
+.btn-enroll {
+  margin-top: 20px; padding: 10px 20px; border-radius: 20px;
+  border: none; background: #ffffff; color: #0f2027; font-weight: bold; cursor: pointer;
+}
+
+.admin-form {
+  max-width: 500px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-form input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+}
+
+.admin-form input:focus {
+  border-color: #d4af37;
+}
