@@ -14,6 +14,11 @@ import { FaThreads } from 'react-icons/fa6';
 import './styles/global.css';
 import { PrivacyPolicy, TermsConditions, RefundPolicy } from './components/LegalPages';
 import AdminForm from './components/AdminForm';
+
+// --- THE MASTER URL SWITCH ---
+// Automatically uses Localhost during development, and Render during live production.
+const BASE_URL = import.meta.env.DEV ? "http://localhost:8000" : "https://sharma-backend-9a5y.onrender.com";
+
 function App() {
   const [courses, setCourses] = useState([]);
   const [programs, setPrograms] = useState([]);
@@ -247,7 +252,8 @@ const countryCodes = [
     const formData = new FormData();
     formData.append("password", authForm.password);
     
-    const res = await fetch("http://localhost:8000/api/admin/login", { method: "POST", body: formData });
+    // FIX 1: POINT TO SPECIFIC ENDPOINT USING BASE_URL
+    const res = await fetch(`${BASE_URL}/api/admin/login`, { method: "POST", body: formData });
     if (res.ok) {
       localStorage.setItem("isAdminAuth", "true"); // Save auth token to browser
       window.location.href = "/admin"; // Redirect to dashboard
@@ -258,7 +264,8 @@ const countryCodes = [
 
   const handleForgotPassword = async () => {
     setAuthError('');
-    await fetch("http://localhost:8000/api/admin/forgot-password", { method: "POST" });
+    // FIX 2: POINT TO SPECIFIC ENDPOINT USING BASE_URL
+    await fetch(`${BASE_URL}/api/admin/forgot-password`, { method: "POST" });
     setAuthModalView('RESET'); // Move to the OTP entry screen
   };
 
@@ -269,7 +276,8 @@ const countryCodes = [
     formData.append("code", authForm.code);
     formData.append("new_password", authForm.newPassword);
     
-    const res = await fetch("http://localhost:8000/api/admin/reset-password", { method: "POST", body: formData });
+    // FIX 3: POINT TO SPECIFIC ENDPOINT USING BASE_URL
+    const res = await fetch(`${BASE_URL}/api/admin/reset-password`, { method: "POST", body: formData });
     if (res.ok) {
       alert("Password reset successfully! Please login with your new password.");
       setAuthModalView('LOGIN');
@@ -304,8 +312,8 @@ const countryCodes = [
     formData.append("resume", fileInput.files[0]);
 
     try {
-      // Send it to your new FastAPI route
-      const response = await fetch("http://localhost:8000/api/careers/apply", {
+      // FIX 4: POINT TO SPECIFIC ENDPOINT USING BASE_URL
+      const response = await fetch(`${BASE_URL}/api/careers/apply`, {
         method: "POST",
         body: formData, // The browser handles the multipart headers automatically
       });
@@ -349,19 +357,21 @@ const countryCodes = [
   const isAdmin = window.location.search.includes('admin=true');
   const currentPath = window.location.pathname;
   const isHomePage = currentPath === '/' || currentPath === '/index.html';
+  
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // FIX 5: POINT TO API ENDPOINTS USING BASE_URL
         const [courseRes, progRes, testRes, annRes] = await Promise.all([
-          fetch('http://localhost:8000/api/courses'),
-          fetch('http://localhost:8000/api/programs'),
-          fetch('http://localhost:8000/api/testimonials'),
-          fetch('http://localhost:8000/api/announcements') // <-- ADDED
+          fetch(`${BASE_URL}/api/courses`),
+          fetch(`${BASE_URL}/api/programs`),
+          fetch(`${BASE_URL}/api/testimonials`),
+          fetch(`${BASE_URL}/api/announcements`)
         ]);
         setCourses(await courseRes.json());
         setPrograms(await progRes.json());
-        setTestimonials(await testRes.json()); // <-- ADDED
-        setAnnouncements(await annRes.json()); // <-- ADDED
+        setTestimonials(await testRes.json()); 
+        setAnnouncements(await annRes.json()); 
         setIsLoading(false);
       } catch (err) {
         console.error("Database connection failed.", err);
@@ -374,7 +384,8 @@ const countryCodes = [
   const handleVerify = async () => {
     if (!verifyCode.trim()) return;
     try {
-      const response = await fetch(`http://localhost:8000/api/certificates/verify/${verifyCode.trim()}`);
+      // FIX 6: POINT TO SPECIFIC ENDPOINT USING BASE_URL
+      const response = await fetch(`${BASE_URL}/api/certificates/verify/${verifyCode.trim()}`);
       if (response.ok) {
         const data = await response.json();
         setVerifyResult({ status: 'success', data });
@@ -1514,8 +1525,28 @@ const countryCodes = [
 
         </div>
         
-        <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Sharma Soft Skills. All rights reserved.</p>
+        <div className="footer-bottom" style={{ 
+          display: 'grid', 
+          gridTemplateColumns: '1fr auto 1fr', 
+          alignItems: 'center', 
+          width: '100%',
+          borderTop: '1px solid rgba(255,255,255,0.05)',
+          paddingTop: '20px'
+        }}>
+          {/* Left Side */}
+          <p style={{ margin: 0, textAlign: 'left', color: '#888', fontSize: '0.9rem' }}>
+            © {new Date().getFullYear()} Sharma Soft Skills.
+          </p>
+          
+          {/* Absolute Center */}
+          <p style={{ margin: 0, textAlign: 'center', fontSize: '0.85rem', color: '#888', letterSpacing: '0.5px' }}>
+            Designed & Developed by <a href="https://www.mylavaramsai.me/" target="_blank" rel="noopener noreferrer" style={{ color: '#d97706', textDecoration: 'none', fontWeight: '600', transition: 'color 0.2s ease' }}>Mylavaram Naga Sai</a>
+          </p>
+          
+          {/* Right Side */}
+          <p style={{ margin: 0, textAlign: 'right', color: '#888', fontSize: '0.9rem' }}>
+            All rights reserved.
+          </p>
         </div>
       </footer>
       {/* --- NEW DESIGN-LOCKED: CAREERS POPUP MODAL --- */}
