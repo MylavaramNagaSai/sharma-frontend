@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import '../styles/global.css';
 
+// --- THE MASTER URL SWITCH ---
+const BASE_URL = import.meta.env.DEV ? "http://localhost:8000" : "https://sharma-backend-9a5y.onrender.com";
+
 export default function AdminForm() {
   const [activeTab, setActiveTab] = useState('testimonials');
   const [toast, setToast] = useState(null);
@@ -26,11 +29,12 @@ export default function AdminForm() {
   const [annForm, setAnnForm] = useState({ message: '' });
 
   const fetchData = async () => {
-    setCourses(await (await fetch('http://localhost:8000/api/courses')).json());
-    setCertificates(await (await fetch('http://localhost:8000/api/certificates')).json());
-    setPrograms(await (await fetch('http://localhost:8000/api/programs')).json());
-    setTestimonials(await (await fetch('http://localhost:8000/api/testimonials')).json());
-    setAnnouncements(await (await fetch('http://localhost:8000/api/announcements')).json());
+    // FIX: Swapped hardcoded localhost with dynamic BASE_URL
+    setCourses(await (await fetch(`${BASE_URL}/api/courses`)).json());
+    setCertificates(await (await fetch(`${BASE_URL}/api/certificates`)).json());
+    setPrograms(await (await fetch(`${BASE_URL}/api/programs`)).json());
+    setTestimonials(await (await fetch(`${BASE_URL}/api/testimonials`)).json());
+    setAnnouncements(await (await fetch(`${BASE_URL}/api/announcements`)).json());
   };
 
   useEffect(() => { fetchData(); }, []);
@@ -40,10 +44,10 @@ export default function AdminForm() {
     e.preventDefault();
     const payload = { ...courseForm, seats: parseInt(courseForm.seats) || 0 };
     if (editingCourseId) {
-      await fetch(`http://localhost:8000/api/courses/${editingCourseId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      await fetch(`${BASE_URL}/api/courses/${editingCourseId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       triggerToast("🔄 Module updated!"); setEditingCourseId(null);
     } else {
-      await fetch('http://localhost:8000/api/courses', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      await fetch(`${BASE_URL}/api/courses`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       triggerToast("✨ Module added!");
     }
     setCourseForm({ name: '', duration: '', cost: '', contents: '', seats: '' }); fetchData();
@@ -52,10 +56,10 @@ export default function AdminForm() {
   const handleProgSubmit = async (e) => {
     e.preventDefault();
     if (editingProgId) {
-      await fetch(`http://localhost:8000/api/programs/${editingProgId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(progForm) });
+      await fetch(`${BASE_URL}/api/programs/${editingProgId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(progForm) });
       triggerToast("🔄 Program updated!"); setEditingProgId(null);
     } else {
-      await fetch('http://localhost:8000/api/programs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(progForm) });
+      await fetch(`${BASE_URL}/api/programs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(progForm) });
       triggerToast("✨ Program added!");
     }
     setProgForm({ title: '', icon: 'FaStar', features: '' }); fetchData();
@@ -65,10 +69,10 @@ export default function AdminForm() {
     e.preventDefault();
     const payload = { ...testForm, rating: parseInt(testForm.rating) || 5, image_url: testForm.image_url || `https://ui-avatars.com/api/?name=${testForm.name.replace(' ', '+')}&background=d97706&color=fff` };
     if (editingTestId) {
-      await fetch(`http://localhost:8000/api/testimonials/${editingTestId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      await fetch(`${BASE_URL}/api/testimonials/${editingTestId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       triggerToast("🔄 Testimonial updated!"); setEditingTestId(null);
     } else {
-      await fetch('http://localhost:8000/api/testimonials', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      await fetch(`${BASE_URL}/api/testimonials`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       triggerToast("✨ Testimonial added!");
     }
     setTestForm({ name: '', role: '', content: '', rating: '5', image_url: '' }); fetchData();
@@ -77,20 +81,20 @@ export default function AdminForm() {
   const handleCertSubmit = async (e) => {
     e.preventDefault();
     const newCode = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'.split('').sort(()=>0.5-Math.random()).join('').slice(0,10);
-    await fetch('http://localhost:8000/api/certificates', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...certForm, cert_code: newCode }) });
+    await fetch(`${BASE_URL}/api/certificates`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...certForm, cert_code: newCode }) });
     triggerToast(`🎓 Certificate Issued! Code: ${newCode}`);
     setCertForm({ student_name: '', course: '', marks: '', validity: 'Lifetime' }); fetchData();
   };
 
   const handleAnnSubmit = async (e) => {
     e.preventDefault();
-    await fetch('http://localhost:8000/api/announcements', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(annForm) });
+    await fetch(`${BASE_URL}/api/announcements`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(annForm) });
     triggerToast("✨ Announcement added!");
     setAnnForm({ message: '' }); fetchData();
   };
 
   const deleteItem = async (type, id) => {
-    await fetch(`http://localhost:8000/api/${type}/${id}`, { method: 'DELETE' });
+    await fetch(`${BASE_URL}/api/${type}/${id}`, { method: 'DELETE' });
     triggerToast(`🗑️ Removed.`); fetchData();
   };
 
