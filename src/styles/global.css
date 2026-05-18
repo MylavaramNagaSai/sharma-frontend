@@ -1743,3 +1743,24 @@ body { font-family: var(--font-maang); background-color: var(--color-bg); color:
     box-shadow: none;
   }
 }
+
+/* --- UI HOTFIX: PREVENT TEXT BLEEDING ON NAV & TICKER --- */
+
+.apple-glass-nav {
+  /* Gives a slightly more solid base while keeping it translucent */
+  background-color: rgba(255, 255, 255, 0.85) !important; 
+  /* Creates the strong frosted glass blur */
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important; /* For Apple/Safari devices */
+  /* Forces the nav to stay above EVERYTHING else */
+  z-index: 9999 !important; 
+}
+
+.ticker-wrapper {
+  /* Solidifies the yellow ticker just enough to hide text edges */
+  background-color: rgba(253, 224, 71, 0.95) !important; 
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  /* Keeps the ticker right below the main navbar */
+  z-index: 9998 !important; 
+}
