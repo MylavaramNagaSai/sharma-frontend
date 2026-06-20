@@ -1765,3 +1765,47 @@ body { font-family: var(--font-maang); background-color: var(--color-bg); color:
   -webkit-transform: translateZ(0) !important;
   z-index: 9998 !important; 
 }
+
+/* Custom Interactive Dropdown Rules */
+.dropdown-item:hover {
+  background: rgba(217, 119, 6, 0.08) !important;
+  color: #d97706 !important;
+  transform: translateX(4px);
+}
+
+.popup-anim {
+  animation: dropdownFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+
+/* Tighten the vertical flow globally */
+section, 
+.sharma-trn-section, 
+.cert-section, 
+.sharma-code-section, 
+.editorial-header {
+  padding-top: 40px !important;    /* Reduced from 80px-120px */
+  padding-bottom: 40px !important; /* Reduced from 80px-120px */
+}
+
+/* Reduce gaps between major content blocks */
+.sharma-trn-intro, 
+.editorial-header {
+  margin-bottom: 40px !important; /* Tightens space above cards */
+}
+
+/* Tighten the gaps between rows */
+.editorial-row {
+  margin-bottom: 60px !important; /* Reduced from 120px */
+}
